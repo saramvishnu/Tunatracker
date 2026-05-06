@@ -68,6 +68,8 @@ const HODDashboard: React.FC = () => {
     const [stats, setStats] = useState<HodStats | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
+    const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+    const closeMobileSidebar = () => setMobileSidebarOpen(false);
 
     // Guide modal state
     const [showGuidesModal, setShowGuidesModal] = useState(false);
@@ -134,13 +136,23 @@ const HODDashboard: React.FC = () => {
 
     return (
         <div className="dashboard-layout" style={{ background: '#f8fafc', gridTemplateColumns: '280px 1fr' }}>
-            <aside className="sidebar" style={{
+            {/* ── Mobile Header ── */}
+            <div className="mobile-header">
+                <button className="mobile-header-hamburger" onClick={() => setMobileSidebarOpen(true)} aria-label="Open menu">☰</button>
+                <span className="mobile-header-title">TunaTracker</span>
+                <div className="mobile-header-avatar">{userInfo.name?.charAt(0)?.toUpperCase() || 'H'}</div>
+            </div>
+            {/* ── Mobile Overlay ── */}
+            <div className={`mobile-sidebar-overlay ${mobileSidebarOpen ? 'visible' : ''}`} onClick={closeMobileSidebar} />
+
+            <aside className={`sidebar ${mobileSidebarOpen ? 'mobile-open' : ''}`} style={{
                 background: 'white',
                 borderRight: '1px solid #e2e8f0',
                 padding: '2rem 1.5rem',
                 display: 'flex',
                 flexDirection: 'column'
             }}>
+                <button className="mobile-sidebar-close" onClick={closeMobileSidebar} aria-label="Close menu">✕</button>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '3rem', padding: '0 0.5rem' }}>
                     <div style={{ background: 'var(--primary)', color: 'white', padding: '0.5rem', borderRadius: '0.75rem' }}>
                         <LayoutDashboard size={24} />
@@ -149,28 +161,28 @@ const HODDashboard: React.FC = () => {
                 </div>
 
                 <nav style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                    <a href="#" className="nav-item active" style={{
+                    <a href="#" className="nav-item active" onClick={closeMobileSidebar} style={{
                         display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.875rem 1rem', borderRadius: '0.75rem',
                         background: 'rgba(99, 102, 241, 0.08)', color: 'var(--primary)', textDecoration: 'none', fontWeight: 600, transition: 'all 0.2s'
                     }}>
                         <LayoutDashboard size={20} /> Dashboard
                     </a>
-                    <a onClick={() => navigate('/hod/create-student')} className="nav-item" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.875rem 1rem', borderRadius: '0.75rem', color: '#64748b', textDecoration: 'none', fontWeight: 500, transition: 'all 0.2s', cursor: 'pointer' }}>
+                    <a onClick={() => { navigate('/hod/create-student'); closeMobileSidebar(); }} className="nav-item" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.875rem 1rem', borderRadius: '0.75rem', color: '#64748b', textDecoration: 'none', fontWeight: 500, transition: 'all 0.2s', cursor: 'pointer' }}>
                         <UserPlus size={20} /> Create Students
                     </a>
-                    <a onClick={() => navigate('/hod/create-batch')} className="nav-item" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.875rem 1rem', borderRadius: '0.75rem', color: '#64748b', textDecoration: 'none', fontWeight: 500, transition: 'all 0.2s', cursor: 'pointer' }}>
+                    <a onClick={() => { navigate('/hod/create-batch'); closeMobileSidebar(); }} className="nav-item" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.875rem 1rem', borderRadius: '0.75rem', color: '#64748b', textDecoration: 'none', fontWeight: 500, transition: 'all 0.2s', cursor: 'pointer' }}>
                         <ClipboardList size={20} /> Create Batches
                     </a>
-                    <a onClick={() => navigate('/hod/view-proposals')} className="nav-item" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.875rem 1rem', borderRadius: '0.75rem', color: '#64748b', textDecoration: 'none', fontWeight: 500, transition: 'all 0.2s', cursor: 'pointer' }}>
+                    <a onClick={() => { navigate('/hod/view-proposals'); closeMobileSidebar(); }} className="nav-item" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.875rem 1rem', borderRadius: '0.75rem', color: '#64748b', textDecoration: 'none', fontWeight: 500, transition: 'all 0.2s', cursor: 'pointer' }}>
                         <FileText size={20} /> View Proposals
                     </a>
-                    <a onClick={() => navigate('/hod/monitor-tasks')} className="nav-item" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.875rem 1rem', borderRadius: '0.75rem', color: '#64748b', textDecoration: 'none', fontWeight: 500, transition: 'all 0.2s', cursor: 'pointer' }}>
+                    <a onClick={() => { navigate('/hod/monitor-tasks'); closeMobileSidebar(); }} className="nav-item" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.875rem 1rem', borderRadius: '0.75rem', color: '#64748b', textDecoration: 'none', fontWeight: 500, transition: 'all 0.2s', cursor: 'pointer' }}>
                         <ClipboardList size={20} /> View Progress
                     </a>
-                    <a onClick={() => navigate('/hod/assign-marks')} className="nav-item" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.875rem 1rem', borderRadius: '0.75rem', color: '#64748b', textDecoration: 'none', fontWeight: 500, transition: 'all 0.2s', cursor: 'pointer' }}>
+                    <a onClick={() => { navigate('/hod/assign-marks'); closeMobileSidebar(); }} className="nav-item" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.875rem 1rem', borderRadius: '0.75rem', color: '#64748b', textDecoration: 'none', fontWeight: 500, transition: 'all 0.2s', cursor: 'pointer' }}>
                         <Award size={20} /> Assign Marks
                     </a>
-                    <a onClick={() => navigate('/hod/send-notification')} className="nav-item" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.875rem 1rem', borderRadius: '0.75rem', color: '#64748b', textDecoration: 'none', fontWeight: 500, transition: 'all 0.2s', cursor: 'pointer' }}>
+                    <a onClick={() => { navigate('/hod/send-notification'); closeMobileSidebar(); }} className="nav-item" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.875rem 1rem', borderRadius: '0.75rem', color: '#64748b', textDecoration: 'none', fontWeight: 500, transition: 'all 0.2s', cursor: 'pointer' }}>
                         <Bell size={20} /> Send Notification
                     </a>
                     <button onClick={handleLogout} className="nav-item logout" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.875rem 1rem', borderRadius: '0.75rem', color: '#ef4444', background: 'transparent', border: 'none', cursor: 'pointer', fontWeight: 500, marginTop: 'auto', transition: 'all 0.2s' }}>

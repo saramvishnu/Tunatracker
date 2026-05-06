@@ -21,3 +21,12 @@ Thumbs.db
 # Logs
 *.log
 npm-debug.log*
+# Environment variables - CRITICAL
+.env
+backend/.env
+frontend/.env
+*.env
+
+# Node modules for all folders
+backend/node_modules/
+frontend/node_modules/

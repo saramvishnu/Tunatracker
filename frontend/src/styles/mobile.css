@@ -1,0 +1,781 @@
+/* ================================================================
+   TunaTracker — Mobile Responsive Styles
+   Applied ONLY inside @media (max-width: 768px)
+   Desktop UI is NOT affected.
+   ================================================================ */
+
+/* ── Mobile-only animations ── */
+@keyframes mobileSlideIn {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+}
+
+@keyframes mobileSlideOut {
+    from { transform: translateX(0); }
+    to { transform: translateX(-100%); }
+}
+
+@keyframes mobileFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes mobileProgressFill {
+    from { width: 0; }
+}
+
+@keyframes mobileCardEntry {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+
+    /* ================================================================
+       0. GLOBAL MOBILE RESETS
+       ================================================================ */
+    html {
+        scroll-behavior: smooth;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        padding-top: 56px !important;
+        overflow-x: hidden !important;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    * {
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* ================================================================
+       1. MOBILE HEADER (Fixed Top Bar)
+       ================================================================ */
+    .mobile-header {
+        display: flex !important;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 56px;
+        background: #ffffff;
+        border-bottom: 1px solid #e2e8f0;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 16px;
+        z-index: 1001;
+    }
+
+    .mobile-header-hamburger {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background: transparent;
+        border: none;
+        border-radius: 10px;
+        font-size: 24px;
+        color: #0f172a;
+        cursor: pointer;
+        transition: background 0.2s;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .mobile-header-hamburger:active {
+        background: #f1f5f9;
+    }
+
+    .mobile-header-title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #0f172a;
+        letter-spacing: -0.01em;
+    }
+
+    .mobile-header-avatar {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #6366f1, #4f46e5);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 0.85rem;
+    }
+
+    /* ================================================================
+       2. SIDEBAR (Slide-in Drawer)
+       ================================================================ */
+
+    /* Dashboard layout — single column on mobile */
+    .dashboard-layout {
+        grid-template-columns: 1fr !important;
+        display: flex !important;
+        flex-direction: column !important;
+        min-height: 100vh;
+    }
+
+    /* Hide sidebar by default */
+    .sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        bottom: 0 !important;
+        width: 280px !important;
+        z-index: 1100 !important;
+        transform: translateX(-100%) !important;
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        border-right: none !important;
+        box-shadow: none !important;
+        overflow-y: auto !important;
+        padding: 1.5rem 1rem !important;
+        background: #ffffff !important;
+    }
+
+    .sidebar.mobile-open {
+        transform: translateX(0) !important;
+        box-shadow: 4px 0 25px rgba(0, 0, 0, 0.15) !important;
+    }
+
+    /* Overlay behind sidebar */
+    .mobile-sidebar-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.5);
+        z-index: 1099;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .mobile-sidebar-overlay.visible {
+        display: block;
+        opacity: 1;
+        animation: mobileFadeIn 0.2s ease;
+    }
+
+    /* Close button inside sidebar */
+    .mobile-sidebar-close {
+        display: flex !important;
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        width: 36px;
+        height: 36px;
+        align-items: center;
+        justify-content: center;
+        background: #f1f5f9;
+        border: none;
+        border-radius: 10px;
+        font-size: 20px;
+        color: #64748b;
+        cursor: pointer;
+        z-index: 10;
+        transition: all 0.2s;
+    }
+
+    .mobile-sidebar-close:active {
+        background: #e2e8f0;
+    }
+
+    /* Increase touch target for nav items */
+    .nav-item {
+        padding: 14px 16px !important;
+        font-size: 0.95rem !important;
+        border-radius: 12px !important;
+        min-height: 44px !important;
+    }
+
+    /* ================================================================
+       3. MAIN CONTENT
+       ================================================================ */
+    .content {
+        padding: 16px !important;
+        width: 100% !important;
+        max-width: 100vw !important;
+        overflow-x: hidden !important;
+    }
+
+    /* Inline main content area on standalone dashboards — MUST override inline style */
+    .dashboard-layout > main,
+    main.content {
+        padding: 16px !important;
+        width: 100% !important;
+        max-width: 100vw !important;
+        overflow-x: hidden !important;
+        display: block !important;
+    }
+
+    /* ================================================================
+       4. PAGE TITLES
+       ================================================================ */
+    .content > header h1,
+    .dashboard-layout > main > header h1 {
+        font-size: 20px !important;
+        line-height: 1.3 !important;
+    }
+
+    .content > header p,
+    .dashboard-layout > main > header p {
+        font-size: 0.85rem !important;
+    }
+
+    .content > header,
+    .dashboard-layout > main > header {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 12px !important;
+        margin-bottom: 20px !important;
+    }
+
+    /* ================================================================
+       5. DASHBOARD STAT CARDS — 2-column grid
+       ================================================================ */
+    .stat-card {
+        padding: 16px !important;
+        border-radius: 12px !important;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06) !important;
+        animation: mobileCardEntry 0.3s ease-out both;
+    }
+
+    .stat-card p {
+        font-size: 24px !important;
+    }
+
+    .stat-card h3,
+    .stat-card span {
+        font-size: 11px !important;
+    }
+
+    /* Force stat card grids to 2 columns */
+    div[style*="repeat(auto-fit, minmax(200px"],
+    div[style*="repeat(auto-fit, minmax(220px"],
+    div[style*="repeat(3, 1fr)"] {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px !important;
+    }
+
+    /* Force LARGER content grids (Charts, Analytics, Proposals, Reports) to stack vertically */
+    div[style*="minmax(200px"],
+    div[style*="minmax(250px"],
+    div[style*="minmax(300px"],
+    div[style*="minmax(350px"],
+    div[style*="minmax(400px"],
+    div[style*="minmax(0, 3fr)"],
+    div[style*="1.5fr 1fr"],
+    div[style*="1fr 1fr"],
+    div[style*="grid-template-columns: 1fr 1fr"],
+    div[style*="grid-template-columns: 1.5fr 1fr"],
+    .content > div[style*="grid"],
+    main > div[style*="grid"] {
+        display: block !important; /* Block is most stable for Recharts */
+        width: 100% !important;
+    }
+
+    /* Ensure every card in these stacked grids has margin and full width */
+    div[style*="minmax"] > div,
+    main > div[style*="grid"] > div {
+        width: 100% !important;
+        margin-bottom: 20px !important;
+    }
+
+    /* Exceptions for role selector and other small grids */
+    .login-card div[style*="grid-template-columns"],
+    .login-card div[style*="gridTemplateColumns"] {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 6px !important;
+    }
+
+    /* ================================================================
+       6. CHARTS — Stack vertically, full width
+       ================================================================ */
+    div[style*="1.5fr 1fr"],
+    div[style*="repeat(auto-fit, minmax(350px"],
+    div[style*="repeat(auto-fit, minmax(400px"],
+    div[style*="repeat(auto-fit, minmax(300px"] {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+    }
+
+    /* Chart containers — ensure visibility and minimum height */
+    .recharts-responsive-container {
+        min-height: 250px !important;
+        width: 100% !important;
+        height: 100% !important;
+        display: block !important;
+        position: relative !important;
+    }
+
+    /* Catch all potential chart height containers — specifically for Admin/HOD dashboards */
+    div[style*="height: 300"],
+    div[style*="height: 250"],
+    div[style*="height: 260"],
+    div[style*="height: 300px"],
+    div[style*="height: 250px"],
+    div[style*="height: 260px"],
+    .card > div[style*="height"] {
+        height: 300px !important;
+        min-height: 280px !important;
+        width: 100% !important;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        overflow: visible !important;
+        position: relative !important;
+        margin-bottom: 10px !important;
+    }
+
+    .recharts-wrapper {
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 250px !important;
+    }
+
+    /* ================================================================
+       7. CARDS (general)
+       ================================================================ */
+    .card {
+        padding: 16px !important;
+        border-radius: 12px !important;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06) !important;
+    }
+
+    /* ================================================================
+       8. TABLES — Convert to card-style rows
+       ================================================================ */
+    .data-table {
+        display: block !important;
+    }
+
+    .data-table thead {
+        display: none !important;
+    }
+
+    .data-table tbody {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 12px !important;
+    }
+
+    .data-table tbody tr {
+        display: flex !important;
+        flex-direction: column !important;
+        background: #ffffff !important;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 12px !important;
+        padding: 14px 16px !important;
+        border-bottom: none !important;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+    }
+
+    .data-table tbody tr:hover {
+        background: #f8fafc !important;
+    }
+
+    .data-table td {
+        padding: 4px 0 !important;
+        border: none !important;
+    }
+
+    .data-table td:before {
+        font-weight: 600;
+        color: #64748b;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        display: block;
+        margin-bottom: 2px;
+    }
+
+    /* ================================================================
+       9. FORMS — Touch-friendly inputs
+       ================================================================ */
+    .form-input,
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    input[type="date"],
+    input[type="url"],
+    textarea,
+    select {
+        width: 100% !important;
+        min-height: 48px !important;
+        font-size: 16px !important;
+        border-radius: 12px !important;
+        padding: 12px 16px !important;
+    }
+
+    textarea {
+        min-height: 100px !important;
+    }
+
+    /* ================================================================
+       10. BUTTONS — Touch-friendly
+       ================================================================ */
+    .btn,
+    button[type="submit"] {
+        min-height: 44px !important;
+        border-radius: 12px !important;
+        font-size: 0.95rem !important;
+        transition: all 0.2s ease !important;
+    }
+
+    .btn-primary,
+    button[type="submit"].btn-primary {
+        width: 100% !important;
+        min-height: 52px !important;
+        font-weight: 600 !important;
+    }
+
+    /* ================================================================
+       11. LOGIN PAGE — Mobile optimized
+       ================================================================ */
+    .login-wrapper {
+        padding: 16px !important;
+        background: #F8FAFC !important;
+        min-height: 100vh !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    .login-card {
+        padding: 24px 20px !important;
+        border-radius: 16px !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+        margin: 0 !important;
+    }
+
+    /* Role selector grid on login — keep 3 columns on mobile as requested */
+    .login-card div[style*="gridTemplateColumns"] {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 6px !important;
+    }
+
+    /* Hide decorative background circles on mobile */
+    .login-wrapper > div[style*="position: absolute"] {
+        display: none !important;
+    }
+
+    /* ================================================================
+       12. BADGES
+       ================================================================ */
+    .badge {
+        padding: 4px 10px !important;
+        font-size: 0.7rem !important;
+        border-radius: 9999px !important;
+    }
+
+    /* ================================================================
+       13. PROGRESS BARS
+       ================================================================ */
+    div[style*="height: 10px"],
+    div[style*="height: 8px"],
+    div[style*="height: 6px"] {
+        width: 100% !important;
+        height: 10px !important;
+        border-radius: 5px !important;
+    }
+
+    div[style*="height: 10px"] > div,
+    div[style*="height: 8px"] > div,
+    div[style*="height: 6px"] > div {
+        animation: mobileProgressFill 0.8s ease-out !important;
+    }
+
+    /* ================================================================
+       14. AI FLOATING BUTTON — Mobile adjustments
+       ================================================================ */
+    /* Container positioning */
+    div[style*="position: 'fixed'"][style*="bottom: '2rem'"],
+    div[style*="position: fixed"][style*="bottom: 2rem"],
+    div[style*="bottom: 2rem"][style*="right: 2rem"] {
+        bottom: 16px !important;
+        right: 16px !important;
+    }
+
+    /* AI Chat trigger button — smaller on mobile (52x52) */
+    div[style*="position: fixed"][style*="bottom"] > button,
+    button.animate-glow,
+    div[style*="bottom: 16px"] > button {
+        width: 52px !important;
+        height: 52px !important;
+        border-radius: 16px !important;
+    }
+
+    div[style*="bottom: 16px"] > button svg {
+        width: 24px !important;
+        height: 24px !important;
+    }
+
+    /* AI Chat window — full screen on mobile */
+    div[style*="position: 'absolute'"][style*="width: '380px'"],
+    div[style*="position: absolute"][style*="width: 380px"],
+    div[style*="width: 380px"][style*="height: 550px"],
+    div[style*="bottom: 4.5rem"] {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+        z-index: 2000 !important;
+    }
+
+    /* ================================================================
+       15. LEADERBOARD — Card layout
+       ================================================================ */
+    div[style*="gridTemplateColumns: 'repeat(auto-fill, minmax(300px"],
+    div[style*="repeat(auto-fill, minmax(300px"] {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+    }
+
+    /* ================================================================
+       16. MODALS — Full-screen on mobile
+       ================================================================ */
+    div[style*="position: 'fixed'"][style*="zIndex: 1000"],
+    div[style*="position: fixed"][style*="z-index: 1000"],
+    div[style*="position: fixed"][style*="zIndex: 1000"] {
+        padding: 0 !important;
+    }
+
+    div[style*="position: 'fixed'"] > .card,
+    div[style*="position: fixed"] > .card,
+    div[style*="position: 'fixed'"] > div[style*="maxWidth"],
+    div[style*="position: fixed"] > div[style*="max-width"],
+    div[style*="position: fixed"] > div[style*="maxWidth"] {
+        max-width: 100% !important;
+        width: 100% !important;
+        min-height: 100vh !important;
+        height: 100vh !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+        overflow-y: auto !important;
+    }
+
+    /* ================================================================
+       17. TABS — Horizontal scroll
+       ================================================================ */
+    div[role="tablist"],
+    .tabs-container {
+        display: flex !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none !important;
+        gap: 4px !important;
+        padding-bottom: 4px !important;
+    }
+
+    div[role="tablist"]::-webkit-scrollbar,
+    .tabs-container::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    div[role="tablist"] > *,
+    .tabs-container > button,
+    .tabs-container > a {
+        min-width: 80px !important;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+    }
+
+    /* ================================================================
+       18. SPACING & SECTION GAPS
+       ================================================================ */
+    section {
+        margin-top: 16px !important;
+        margin-bottom: 16px !important;
+    }
+
+    section h2 {
+        font-size: 18px !important;
+        margin-bottom: 12px !important;
+    }
+
+    /* ================================================================
+       19. SCROLL
+       ================================================================ */
+    .dashboard-layout,
+    .content,
+    main {
+        overflow-x: hidden !important;
+    }
+
+    /* ================================================================
+       20. PROPOSALS — Card layout with colored badges
+       ================================================================ */
+    /* Already handled by table card conversion above */
+
+    /* ================================================================
+       21. ALERTS
+       ================================================================ */
+    .alert {
+        padding: 12px !important;
+        border-radius: 12px !important;
+        font-size: 0.85rem !important;
+    }
+
+    /* ================================================================
+       22. STUDENT DASHBOARD — Grid adjustments
+       ================================================================ */
+    div[style*="gridTemplateColumns: 'minmax(0, 3fr) minmax(0, 1fr)'"],
+    div[style*="minmax(0, 3fr)"] {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+    }
+
+    /* ================================================================
+       23. NOTIFICATION CARDS
+       ================================================================ */
+    div[style*="gridColumn: '1 / -1'"] {
+        grid-column: 1 / -1 !important;
+    }
+
+    /* ================================================================
+       24. HOD DASHBOARD SPECIFIC — stats grid & header
+       ================================================================ */
+    /* Force header flex wrap */
+    .dashboard-layout > main > header {
+        flex-wrap: wrap !important;
+        gap: 12px !important;
+    }
+
+    .dashboard-layout > main > header > div:last-child {
+        width: 100% !important;
+    }
+
+    .dashboard-layout > main > header > div:last-child > button {
+        width: 100% !important;
+    }
+
+    /* Batch progress cards */
+    div[style*="repeat(auto-fill, minmax(300px, 1fr)"] {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* ================================================================
+       25. GUIDE MODAL — Full screen
+       ================================================================ */
+    div[style*="maxWidth: '680px'"],
+    div[style*="max-width: 680px"] {
+        max-width: 100% !important;
+        width: 100% !important;
+        max-height: 100vh !important;
+        border-radius: 0 !important;
+    }
+
+    /* ================================================================
+       26. USER INFO PILL IN HEADER — Hide email on mobile
+       ================================================================ */
+    .content > header > div:last-child span,
+    .dashboard-layout > main > header > div span[style*="fontSize: '0.875rem'"] {
+        display: none !important;
+    }
+
+    /* ================================================================
+       27. SMOOTH TRANSITIONS
+       ================================================================ */
+    .card,
+    .stat-card,
+    .badge,
+    .btn,
+    .nav-item,
+    .form-input,
+    input,
+    select,
+    textarea,
+    button {
+        transition: all 0.2s ease !important;
+    }
+
+    /* ================================================================
+       28. HIDE DESKTOP-ONLY ELEMENTS
+       ================================================================ */
+    /* The mobile header is visible; desktop content header shrinks */
+    .content > header > div:last-child {
+        display: none !important;
+    }
+
+    /* ================================================================
+       29. ADMIN/HOD STANDALONE SIDEBAR — Same treatment
+       ================================================================ */
+    .dashboard-layout > aside.sidebar,
+    .dashboard-layout > aside {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        bottom: 0 !important;
+        width: 280px !important;
+        z-index: 1100 !important;
+        transform: translateX(-100%) !important;
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        border-right: none !important;
+        box-shadow: none !important;
+        overflow-y: auto !important;
+        background: #ffffff !important;
+    }
+
+    .dashboard-layout > aside.sidebar.mobile-open,
+    .dashboard-layout > aside.mobile-open {
+        transform: translateX(0) !important;
+        box-shadow: 4px 0 25px rgba(0, 0, 0, 0.15) !important;
+    }
+
+    /* ================================================================
+       30. RECHARTS — Prevent overflow
+       ================================================================ */
+    .recharts-wrapper {
+        max-width: 100% !important;
+    }
+
+    .recharts-wrapper svg {
+        max-width: 100% !important;
+    }
+
+    /* ================================================================
+       31. FIX FOR INLINE GRID STYLES — Most important overrides
+       ================================================================ */
+    /* These target inline style gridTemplateColumns on dashboard pages */
+    div[style*="grid-template-columns: 280px 1fr"],
+    div[style*="gridTemplateColumns: '280px 1fr'"],
+    div[style*="grid-template-columns: 280px"] {
+        grid-template-columns: 1fr !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    /* 2-column grids */
+    div[style*="gridTemplateColumns: '1fr 1fr'"],
+    div[style*="grid-template-columns: 1fr 1fr"] {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+    }
+
+    /* ================================================================
+       32. FORGOT PASSWORD — Same as login
+       ================================================================ */
+    .login-wrapper .login-card,
+    div[style*="maxWidth: '420px'"],
+    div[style*="max-width: 420px"] {
+        max-width: 100% !important;
+    }
+}

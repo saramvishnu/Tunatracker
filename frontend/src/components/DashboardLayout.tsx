@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useCallback } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
     LayoutDashboard, Users, UserPlus, ClipboardList,
@@ -15,11 +15,14 @@ interface LayoutProps {
 const DashboardLayout: React.FC<LayoutProps> = ({ children, role }) => {
     const navigate = useNavigate();
     const userInfo = JSON.parse(localStorage.getItem('userInfo') || '{}');
+    const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
     const handleLogout = () => {
         localStorage.removeItem('userInfo');
         navigate('/login');
     };
+
+    const closeMobileSidebar = useCallback(() => setMobileSidebarOpen(false), []);
 
     const menuItems = {
         admin: [
@@ -54,7 +57,29 @@ const DashboardLayout: React.FC<LayoutProps> = ({ children, role }) => {
 
     return (
         <div className="dashboard-layout">
-            <aside className="sidebar">
+            {/* ── Mobile Header ── */}
+            <div className="mobile-header">
+                <button className="mobile-header-hamburger" onClick={() => setMobileSidebarOpen(true)} aria-label="Open menu">
+                    ☰
+                </button>
+                <span className="mobile-header-title">TunaTracker</span>
+                <div className="mobile-header-avatar">
+                    {userInfo.name?.charAt(0)?.toUpperCase() || 'U'}
+                </div>
+            </div>
+
+            {/* ── Mobile Overlay ── */}
+            <div
+                className={`mobile-sidebar-overlay ${mobileSidebarOpen ? 'visible' : ''}`}
+                onClick={closeMobileSidebar}
+            />
+
+            <aside className={`sidebar ${mobileSidebarOpen ? 'mobile-open' : ''}`}>
+                {/* Mobile close button */}
+                <button className="mobile-sidebar-close" onClick={closeMobileSidebar} aria-label="Close menu">
+                    ✕
+                </button>
+
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '2.5rem', padding: '0 0.5rem' }}>
                     <div style={{
                         background: 'linear-gradient(to right, #6366f1, #4f46e5)',
@@ -78,6 +103,7 @@ const DashboardLayout: React.FC<LayoutProps> = ({ children, role }) => {
                             to={item.path}
                             end={item.path === '/admin' || item.path === '/hod' || item.path === '/student'}
                             className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
+                            onClick={closeMobileSidebar}
                         >
                             {item.icon} {item.label}
                         </NavLink>

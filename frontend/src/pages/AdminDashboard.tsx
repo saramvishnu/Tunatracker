@@ -104,6 +104,8 @@ const AdminDashboard: React.FC = () => {
     const [stats, setStats] = useState<Stats | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
+    const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+    const closeMobileSidebar = () => setMobileSidebarOpen(false);
 
     useEffect(() => {
         const fetchStats = async () => {
@@ -138,7 +140,17 @@ const AdminDashboard: React.FC = () => {
 
     return (
         <div className="dashboard-layout" style={{ background: '#f8fafc', gridTemplateColumns: '280px 1fr', minHeight: '100vh' }}>
-            <aside className="sidebar" style={{ background: 'white', borderRight: '1px solid #e2e8f0', padding: '2rem 1.5rem', display: 'flex', flexDirection: 'column' }}>
+            {/* ── Mobile Header ── */}
+            <div className="mobile-header">
+                <button className="mobile-header-hamburger" onClick={() => setMobileSidebarOpen(true)} aria-label="Open menu">☰</button>
+                <span className="mobile-header-title">TunaTracker</span>
+                <div className="mobile-header-avatar">{userInfo.name?.charAt(0)?.toUpperCase() || 'A'}</div>
+            </div>
+            {/* ── Mobile Overlay ── */}
+            <div className={`mobile-sidebar-overlay ${mobileSidebarOpen ? 'visible' : ''}`} onClick={closeMobileSidebar} />
+
+            <aside className={`sidebar ${mobileSidebarOpen ? 'mobile-open' : ''}`} style={{ background: 'white', borderRight: '1px solid #e2e8f0', padding: '2rem 1.5rem', display: 'flex', flexDirection: 'column' }}>
+                <button className="mobile-sidebar-close" onClick={closeMobileSidebar} aria-label="Close menu">✕</button>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '3rem' }}>
                     <div style={{ background: 'var(--primary)', color: 'white', padding: '0.5rem', borderRadius: '0.75rem' }}>
                         <LayoutDashboard size={24} />
@@ -147,16 +159,16 @@ const AdminDashboard: React.FC = () => {
                 </div>
 
                 <nav style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                    <button onClick={() => navigate('/admin')} className="nav-item active" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.875rem 1rem', borderRadius: '0.75rem', background: '#f1f5f9', color: 'var(--primary)', border: 'none', fontWeight: 700, cursor: 'pointer', textAlign: 'left', width: '100%' }}>
+                    <button onClick={() => { navigate('/admin'); closeMobileSidebar(); }} className="nav-item active" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.875rem 1rem', borderRadius: '0.75rem', background: '#f1f5f9', color: 'var(--primary)', border: 'none', fontWeight: 700, cursor: 'pointer', textAlign: 'left', width: '100%' }}>
                         <LayoutDashboard size={20} /> Overview
                     </button>
-                    <button onClick={() => navigate('/admin/manage-hods')} className="nav-item" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.875rem 1rem', borderRadius: '0.75rem', background: 'transparent', color: '#64748b', border: 'none', fontWeight: 600, cursor: 'pointer', textAlign: 'left', width: '100%' }}>
+                    <button onClick={() => { navigate('/admin/manage-hods'); closeMobileSidebar(); }} className="nav-item" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.875rem 1rem', borderRadius: '0.75rem', background: 'transparent', color: '#64748b', border: 'none', fontWeight: 600, cursor: 'pointer', textAlign: 'left', width: '100%' }}>
                         <Users size={20} /> Manage HODs
                     </button>
-                    <button onClick={() => navigate('/admin/reports')} className="nav-item" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.875rem 1rem', borderRadius: '0.75rem', background: 'transparent', color: '#64748b', border: 'none', fontWeight: 600, cursor: 'pointer', textAlign: 'left', width: '100%' }}>
+                    <button onClick={() => { navigate('/admin/reports'); closeMobileSidebar(); }} className="nav-item" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.875rem 1rem', borderRadius: '0.75rem', background: 'transparent', color: '#64748b', border: 'none', fontWeight: 600, cursor: 'pointer', textAlign: 'left', width: '100%' }}>
                         <FileText size={20} /> Reports
                     </button>
-                    <button onClick={() => navigate('/admin/notifications')} className="nav-item" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.875rem 1rem', borderRadius: '0.75rem', background: 'transparent', color: '#64748b', border: 'none', fontWeight: 600, cursor: 'pointer', textAlign: 'left', width: '100%' }}>
+                    <button onClick={() => { navigate('/admin/notifications'); closeMobileSidebar(); }} className="nav-item" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.875rem 1rem', borderRadius: '0.75rem', background: 'transparent', color: '#64748b', border: 'none', fontWeight: 600, cursor: 'pointer', textAlign: 'left', width: '100%' }}>
                         <Bell size={20} /> Notifications
                     </button>
                     <button onClick={handleLogout} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.875rem 1rem', borderRadius: '0.75rem', background: 'transparent', color: '#ef4444', border: 'none', fontWeight: 600, cursor: 'pointer', textAlign: 'left', width: '100%', marginTop: 'auto' }}>

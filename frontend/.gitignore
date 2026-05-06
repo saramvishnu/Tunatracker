@@ -23,11 +23,3 @@ dist-ssr
 *.sln
 *.sw?
 # Environment variables - CRITICAL
-.env
-backend/.env
-frontend/.env
-*.env
-
-# Node modules for all folders
-backend/node_modules/
-frontend/node_modules/
